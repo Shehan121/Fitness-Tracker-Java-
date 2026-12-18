@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Fitness Tracker — Health & BMI</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    font-family: 'Segoe UI', system-ui, sans-serif;
+    background: #0a0a0a;
+    color: #f5f5f5;
+    min-height: 100vh;
+    padding: 20px;
+  }
+  .container { max-width: 600px; margin: 0 auto; }
+  h1 {
+    text-align: center;
+    font-size: 2.5rem;
+    margin-bottom: 8px;
+    color: #fff;
+  }
+  .subtitle {
+    text-align: center;
+    color: #888;
+    margin-bottom: 30px;
+  }
+  .card {
+    background: #1a1a1a;
+    border-radius: 12px;
+    padding: 24px;
+    margin-bottom: 20px;
+    border: 1px solid #333;
+  }
+  .card h2 {
+    font-size: 1.2rem;
+    margin-bottom: 16px;
+    color: #fff;
+  }
+  .tips-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+  }
+  .tip-btn {
+    padding: 12px;
+    background: #2a2a2a;
+    border: 1px solid #444;
+    border-radius: 8px;
+    color: #fff;
+    cursor: pointer;
+    font-size: 14px;
+    transition: all 0.2s;
+  }
+  .tip-btn:hover { background: #3a3a3a; border-color: #666; }
+  .tip-result {
+    margin-top: 12px;
+    padding: 12px;
+    background: #222;
+    border-radius: 8px;
+    color: #ccc;
+    font-size: 14px;
+    min-height: 40px;
+  }
+  .bmi-form {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+  .bmi-form label {
+    font-size: 14px;
+    color: #aaa;
+  }
+  .bmi-form input {
+    padding: 10px 14px;
+    background: #2a2a2a;
+    border: 1px solid #444;
+    border-radius: 8px;
+    color: #fff;
+    font-size: 16px;
+  }
+  .bmi-form input:focus {
+    outline: none;
+    border-color: #666;
+  }
+  .calc-btn {
+    padding: 12px;
+    background: #4a9eff;
+    border: none;
+    border-radius: 8px;
+    color: #fff;
+    font-size: 16px;
+    cursor: pointer;
+    font-weight: 600;
+    transition: background 0.2s;
+  }
+  .calc-btn:hover { background: #3a8eef; }
+  .bmi-result {
+    margin-top: 16px;
+    padding: 16px;
+    background: #222;
+    border-radius: 8px;
+    text-align: center;
+  }
+  .bmi-value {
+    font-size: 2.5rem;
+    font-weight: 700;
+    margin-bottom: 4px;
+  }
+  .bmi-category {
+    font-size: 1.1rem;
+    color: #aaa;
+  }
+  .todo-list {
+    list-style: none;
+  }
+  .todo-list li {
+    padding: 10px 0;
+    border-bottom: 1px solid #333;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .todo-list li:last-child { border-bottom: none; }
+  .todo-list input[type="checkbox"] {
+    width: 18px;
+    height: 18px;
+    cursor: pointer;
+  }
+  .todo-list label {
+    cursor: pointer;
+    flex: 1;
+  }
+  .todo-list li.done label {
+    text-decoration: line-through;
+    color: #666;
+  }
+</style>
+</head>
+<body>
+<div class="container">
+  <h1>Health Tracker</h1>
+  <p class="subtitle">Your daily fitness companion</p>
+
+  <div class="card">
+    <h2>Daily Tips</h2>
+    <div class="tips-grid">
+      <button class="tip-btn" onclick="showTip('walk')">🚶 Walk</button>
+      <button class="tip-btn" onclick="showTip('water')">💧 Water</button>
+      <button class="tip-btn" onclick="showTip('sleep')">😴 Sleep</button>
+      <button class="tip-btn" onclick="showTip('nutrition')">🥗 Nutrition</button>
+    </div>
+    <div class="tip-result" id="tipResult">Click a button to see your daily fitness tip.</div>
+  </div>
+
+  <div class="card">
+    <h2>BMI Calculator</h2>
+    <div class="bmi-form">
+      <label for="mass">Mass (kg)</label>
+      <input type="number" id="mass" placeholder="e.g. 70" step="0.1">
+      <label for="height">Height (m)</label>
+      <input type="number" id="height" placeholder="e.g. 1.75" step="0.01">
+      <button class="calc-btn" onclick="calculateBMI()">Calculate BMI</button>
+    </div>
+    <div class="bmi-result" id="bmiResult" style="display:none;">
+      <div class="bmi-value" id="bmiValue"></div>
+      <div class="bmi-category" id="bmiCategory"></div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>Daily Checklist</h2>
+    <ul class="todo-list" id="todoList">
+      <li><input type="checkbox" id="t1" onchange="toggleTodo(this)"><label for="t1">Exercise session</label></li>
+      <li><input type="checkbox" id="t2" onchange="toggleTodo(this)"><label for="t2">Eat an apple</label></li>
+      <li><input type="checkbox" id="t3" onchange="toggleTodo(this)"><label for="t3">Meditate for 15 mins</label></li>
+      <li><input type="checkbox" id="t4" onchange="toggleTodo(this)"><label for="t4">Count your calories</label></li>
+      <li><input type="checkbox" id="t5" onchange="toggleTodo(this)"><label for="t5">Eat a bowl of vegetables</label></li>
+    </ul>
+  </div>
+</div>
+
+<script>
+const tips = {
+  walk: "Your step count target for today is 10,000 steps.",
+  water: "You should drink 2.5L of water today.",
+  sleep: "You should get at least 8 hours of sleep.",
+  nutrition: "Eat your vegetables and maintain a balanced diet."
+};
+
+function showTip(type) {
+  document.getElementById('tipResult').textContent = tips[type];
+}
+
+function calculateBMI() {
+  const mass = parseFloat(document.getElementById('mass').value);
+  const height = parseFloat(document.getElementById('height').value);
+  const resultDiv = document.getElementById('bmiResult');
+  const valueEl = document.getElementById('bmiValue');
+  const catEl = document.getElementById('bmiCategory');
+
+  if (isNaN(mass) || isNaN(height) || height <= 0) {
+    resultDiv.style.display = 'block';
+    valueEl.textContent = '—';
+    catEl.textContent = 'Invalid input! Please enter numbers.';
+    return;
+  }
+
+  const bmi = mass / (height * height);
+  let category = '';
+  if (bmi < 18.5) category = 'Underweight';
+  else if (bmi < 25) category = 'Normal weight';
+  else if (bmi < 30) category = 'Overweight';
+  else category = 'Obese';
+
+  resultDiv.style.display = 'block';
+  valueEl.textContent = bmi.toFixed(1) + ' kg/m²';
+  catEl.textContent = category;
+}
+
+function toggleTodo(cb) {
+  const li = cb.parentElement;
+  if (cb.checked) li.classList.add('done');
+  else li.classList.remove('done');
+}
+</script>
+</body>
+</html>
